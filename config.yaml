@@ -1,0 +1,35 @@
+# DMSF training & inference configuration
+
+model:
+  nc: 10                      # VisDrone classes
+  cr_reduction: 4             # channel compression ratio in CR module
+  split_points: [3, 5, 7, 10] # candidate split points in YOLOv5s backbone
+
+train:
+  epochs: 600
+  batch: 32
+  imgsz: 640
+  lr: 0.01
+  weight_decay: 5e-4
+  momentum: 0.937
+  warmup_epochs: 3
+  val_freq: 10
+  save_freq: 50
+  workers: 4
+
+data:
+  root: data/visdrone
+  train: data/visdrone/images/train
+  val:   data/visdrone/images/val
+
+inference:
+  conf_thres: 0.25
+  iou_thres:  0.45
+  max_det:    300
+  cloud_port: 9000
+
+# Split point selection (Algorithm 1)
+split_selector:
+  bandwidth_mbps: 10.0        # measured or estimated uplink bandwidth
+  mode: auto                  # auto | fixed
+  fixed_split: 10             # used only when mode=fixed
